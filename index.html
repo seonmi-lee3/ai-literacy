@@ -134,21 +134,19 @@ body {
 }
 
 .hero {
-  padding-top: 30px;
-  display: grid;
-  grid-template-columns: 1fr;
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
   gap: 28px;
-  align-items: center;
 }
 @media (min-width: 820px) {
-  .stage-inner { padding: 20px 24px 52px; }
+  .stage-inner { padding: 22px 28px 48px; }
   .hero {
-    padding-top: 40px;
-    grid-template-columns: 1.02fr 0.98fr;
-    gap: 32px;
+    padding-top: 44px;
+    gap: 36px;
   }
 }
-.hero-left { display: flex; flex-direction: column; gap: 16px; }
+.hero-left { display: flex; flex-direction: column; gap: 14px; max-width: 780px; }
 .hero-kicker { font-size: 13px; font-weight: 700; color: var(--stage-muted); letter-spacing: 0.02em; }
 .hero h1 {
   margin: 0;
@@ -158,8 +156,8 @@ body {
   font-weight: 800;
   text-wrap: balance;
 }
-@media (min-width: 820px) { .hero h1 { font-size: 44px; } }
-.hero-lead { margin: 0; font-size: 15px; color: var(--stage-muted); max-width: 490px; line-height: 1.6; }
+@media (min-width: 820px) { .hero h1 { font-size: 48px; } }
+.hero-lead { margin: 0; font-size: 15.5px; color: var(--stage-muted); max-width: 680px; line-height: 1.62; }
 .glass-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .glass-pill {
   font-size: 12px;
