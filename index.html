@@ -272,16 +272,71 @@ body {
 .faq-a { display: none; padding: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 720px; }
 .faq-item.open .faq-a { display: block; }
 
-.contact-band-inner { padding-top: 48px; padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
-.contact-box { background: var(--dark-surface); border: 1px solid var(--dark-line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.contact-pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; color: #E8ECF5; line-height: 1.6; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-band-inner { padding-top: 48px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+.inquiry-form {
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 740px) {
+  .inquiry-form { padding: 30px; gap: 18px; }
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 680px) {
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #D2D6DF;
+  letter-spacing: 0.01em;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 15px;
+  padding: 0 14px;
+  min-height: 46px;
+  outline: none;
+  border-radius: 2px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.field textarea {
+  padding: 12px 14px;
+  min-height: 104px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.field select option { background: #181A1F; color: #FFFFFF; }
+.field input::placeholder,
+.field textarea::placeholder { color: #7C8290; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background: rgba(59, 109, 255, 0.08);
+}
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 4px; }
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 46px;
+  padding: 0 20px;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -289,8 +344,14 @@ body {
   border: 1px solid var(--accent);
   background: var(--accent);
   color: #FFFFFF;
+  border-radius: 2px;
 }
-.copy-msg { font-size: 12.5px; color: var(--dark-muted); align-self: center; }
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+.copy-msg { font-size: 12.5px; color: var(--dark-muted); }
 </style>
 </head>
 <body>
@@ -638,20 +699,48 @@ body {
     <div class="inner contact-band-inner">
       <div class="sec-head">
         <span class="sec-num">06 / CONTACT</span>
-        <h2>강의·토크 문의 양식</h2>
+        <h2>강의·토크 신청하기</h2>
+        <p>아래 칸을 편하게 채우신 뒤 버튼만 누르면 정리된 문의 내용이 바로 복사됩니다.</p>
       </div>
-      <div class="contact-box">
-        <pre class="contact-pre" id="mailTemplate">[AI 문해력 토크·워크숍 문의]
-- 소속/기관명:
-- 희망 일정 및 장소:
-- 대상 및 인원:
-- 희망 형식 (토크 60분 / 학생 4차시 / 기관 특강):
-- 기타 요청 사항:</pre>
-        <div class="cta-row">
-          <button class="btn" type="button" id="copyBtn">문의 양식 복사</button>
-          <span class="copy-msg" id="copyMsg">※ 공개 전 CONTACT_EMAIL_HERE 주소를 연결해 주세요.</span>
+      <form class="inquiry-form" id="inquiryForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fOrg">소속 / 기관명</label>
+            <input id="fOrg" type="text" placeholder="예: ○○구청, △△중학교, 기업명">
+          </div>
+          <div class="field">
+            <label for="fName">담당자 성함 / 연락처</label>
+            <input id="fName" type="text" placeholder="예: 김OO / 010-0000-0000 또는 이메일">
+          </div>
+          <div class="field">
+            <label for="fFormat">희망 형식</label>
+            <select id="fFormat">
+              <option value="소규모 토크·대담 (60분)">소규모 토크·대담 (60분)</option>
+              <option value="초5~중등 워크숍 (4차시)">초5~중등 워크숍 (4차시)</option>
+              <option value="기업·기관 특강">기업·기관 특강</option>
+              <option value="영상 제작 툴 심화 과정">영상 제작 툴 심화 과정</option>
+              <option value="기타·맞춤 협의">기타·맞춤 협의</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTarget">대상 및 예상 인원</label>
+            <input id="fTarget" type="text" placeholder="예: 직장인 30명 / 중학생 20명">
+          </div>
+          <div class="field full">
+            <label for="fSchedule">희망 일정 및 장소</label>
+            <input id="fSchedule" type="text" placeholder="예: 2027년 3월 둘째 주 평일 오후, 서울 광진구 (또는 온라인)">
+          </div>
+          <div class="field full">
+            <label for="fNote">기타 요청 사항</label>
+            <textarea id="fNote" placeholder="관심 있는 단계, 다루고 싶은 주제, 예산 범위 등 편하게 적어 주세요."></textarea>
+          </div>
         </div>
-      </div>
+        <div class="cta-row">
+          <button class="btn" type="submit" id="copyBtn">신청 내용 복사하기</button>
+          <button class="btn btn-ghost" type="button" id="resetBtn">초기화</button>
+          <span class="copy-msg" id="copyMsg">※ 공개 전 실제 수신 이메일(CONTACT_EMAIL_HERE)을 연결해 주세요.</span>
+        </div>
+      </form>
     </div>
   </div>
 </div>
@@ -724,14 +813,28 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   });
 });
 
-document.getElementById('copyBtn').addEventListener('click', async () => {
-  const txt = document.getElementById('mailTemplate').textContent;
+document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const org = document.getElementById('fOrg').value.trim() || '(미입력)';
+  const name = document.getElementById('fName').value.trim() || '(미입력)';
+  const format = document.getElementById('fFormat').value;
+  const target = document.getElementById('fTarget').value.trim() || '(미입력)';
+  const schedule = document.getElementById('fSchedule').value.trim() || '(미입력)';
+  const note = document.getElementById('fNote').value.trim() || '(없음)';
+
+  const txt = `[AI 문해력 토크·워크숍 신청]\n- 소속/기관명: ${org}\n- 담당자/연락처: ${name}\n- 희망 형식: ${format}\n- 대상 및 인원: ${target}\n- 희망 일정·장소: ${schedule}\n- 기타 요청 사항: ${note}`;
+
   try {
     await navigator.clipboard.writeText(txt);
-    document.getElementById('copyMsg').textContent = '문의 양식을 복사했습니다.';
-  } catch (e) {
-    document.getElementById('copyMsg').textContent = '복사가 차단됐어요. 위 문구를 길게 눌러 복사해 주세요.';
+    document.getElementById('copyMsg').textContent = '신청 내용을 복사했어요! 메일이나 카톡에 그대로 붙여 넣어 보내 주세요.';
+  } catch (err) {
+    document.getElementById('copyMsg').textContent = '복사가 차단됐어요. 브라우저 권한을 확인하거나 내용을 선택해 복사해 주세요.';
   }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.getElementById('inquiryForm').reset();
+  document.getElementById('copyMsg').textContent = '입력 내용을 비웠습니다.';
 });
 </script>
 </body>
