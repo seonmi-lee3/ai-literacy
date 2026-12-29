@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>AI를 제대로 부리기 위한 문해력 · 이선미 × 여도은</title>
 <meta name="description" content="시사교양 PD 이선미와 경제 전문 앵커 여도은이 함께 묻고 검증하는 실전 AI 문해력 토크·워크숍">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -523,9 +524,94 @@ footer {
   color: var(--quiet);
   padding: 6px 0 8px;
 }
+body.locked .wrap { display: none; }
+.gate {
+  position: fixed;
+  inset: 0;
+  background: var(--ground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+body:not(.locked) .gate { display: none; }
+.gate-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.gate-card h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.gate-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--quiet);
+}
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gate-input {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  letter-spacing: 0.22em;
+  text-align: center;
+  padding: 13px 16px;
+  border-radius: 12px;
+  width: 100%;
+}
+.gate-input:focus {
+  outline: 2px solid var(--key);
+  outline-offset: -2px;
+}
+.gate-btn {
+  appearance: none;
+  border: 0;
+  background: var(--key);
+  color: var(--on-key);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 46px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.gate-err {
+  font-size: 13px;
+  color: var(--quiet);
+  min-height: 18px;
+  margin: 0;
+}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <h2 id="gateTitle">비공개 초안 페이지</h2>
+    <p>열람하려면 비밀번호를 입력해 주세요.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input class="gate-input" id="gateInput" type="password" inputmode="numeric" placeholder="••••" aria-label="비밀번호" required>
+      <button class="gate-btn" type="submit">열기</button>
+    </form>
+    <p class="gate-err" id="gateErr" aria-live="polite"></p>
+  </div>
+</div>
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
@@ -898,6 +984,39 @@ document.getElementById('copyDraftBtn').addEventListener('click', async () => {
     status.textContent = '자동 복사가 막혀 있어요. 내용을 직접 선택해 복사해 주세요.';
   }
 });
+
+(function initGate() {
+  const TARGET_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+  const KEY = 'ai_literacy_gate_ok';
+  const unlock = () => {
+    document.body.classList.remove('locked');
+    try { sessionStorage.setItem(KEY, '1'); } catch {}
+  };
+  try {
+    if (sessionStorage.getItem(KEY) === '1') {
+      unlock();
+      return;
+    }
+  } catch {}
+  document.getElementById('gateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const val = document.getElementById('gateInput').value.trim();
+    const err = document.getElementById('gateErr');
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hex === TARGET_HASH) {
+        unlock();
+      } else {
+        err.textContent = '비밀번호가 맞지 않아요. 다시 입력해 주세요.';
+        document.getElementById('gateInput').value = '';
+        document.getElementById('gateInput').focus();
+      }
+    } catch {
+      err.textContent = '브라우저에서 확인에 실패했어요. https 주소로 다시 열어 주세요.';
+    }
+  });
+})();
 </script>
 </body>
 </html>
