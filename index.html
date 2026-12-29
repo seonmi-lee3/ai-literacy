@@ -4,953 +4,699 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>AI를 제대로 부리기 위한 문해력 · 이선미 × 여도은</title>
-<meta name="description" content="시사교양 PD 이선미와 경제 전문 앵커 여도은이 함께 묻고 검증하는 실전 AI 문해력 토크·워크숍">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<title>AI 문해력 커리큘럼 · 이선미 × 여도은</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
 <style>
 :root {
-  --ground: #F6F7F9;
-  --card: #FFFFFF;
-  --fill: #F3F4F6;
-  --text: #111214;
-  --quiet: #5C626B;
-  --faint: #8D949E;
-  --key: #111214;
-  --on-key: #FFFFFF;
-  --accent: #111214;
-  --accent-soft: rgb(17 18 20 / .08);
-  --radius-card: 20px;
-  --radius-inner: 12px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #0D0E10;
-    --card: #17181B;
-    --fill: rgb(255 255 255 / .07);
-    --text: #F4F5F7;
-    --quiet: #A9AEB8;
-    --faint: #787E88;
-    --key: #FFFFFF;
-    --on-key: #111214;
-    --accent: #FFFFFF;
-    --accent-soft: rgb(255 255 255 / .12);
-  }
+  --bg: #FFFFFF;
+  --surface: #F7F7F7;
+  --ink: #0F0F10;
+  --muted: #5A5D63;
+  --faint: #8E9299;
+  --line: #E5E6E8;
+  --line-strong: #111112;
+  --inv-bg: #0F0F10;
+  --inv-ink: #FFFFFF;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: var(--ground);
-  color: var(--text);
-  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
   overflow-wrap: break-word;
   line-height: 1.55;
   -webkit-tap-highlight-color: transparent;
 }
-.wrap {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 20px 16px 48px;
+
+/* Passcode Gate */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #FFFFFF;
+  color: #0F0F10;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
-.hero {
-  background:
-    radial-gradient(circle at 82% 20%, rgb(255 255 255 / .10), transparent 44%),
-    repeating-linear-gradient(
-      128deg,
-      rgb(255 255 255 / .035) 0px,
-      rgb(255 255 255 / .035) 1px,
-      transparent 1px,
-      transparent 22px
-    ),
-    #111214;
-  color: #FFFFFF;
-  border-radius: var(--radius-card);
-  padding: 28px 22px 24px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.hero-top {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-@media (min-width: 720px) {
-  .hero { padding: 38px 34px 30px; }
-  .hero-top {
-    display: grid;
-    grid-template-columns: 1.25fr 0.95fr;
-    gap: 28px;
-    align-items: center;
-  }
-  .hero h1 { font-size: 32px; }
-  .card { padding: 26px 30px; }
-}
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.hero-tag {
-  align-self: flex-start;
-  font-size: 12px;
-  font-weight: 600;
-  color: #FFFFFF;
-  background: rgb(255 255 255 / .14);
-  padding: 5px 11px;
-  border-radius: 999px;
-}
-.hero h1 {
-  margin: 0;
-  font-size: 26px;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.hero p {
-  margin: 0;
-  font-size: 14.5px;
-  color: rgb(255 255 255 / .82);
-  max-width: 640px;
-}
-.hero-duo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 440px;
-}
-.duo-tile {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  background: rgb(255 255 255 / .08);
-  aspect-ratio: 4 / 5;
-}
-.duo-tile img {
+.gate.hidden { display: none; }
+.gate-box {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 16%;
-  display: block;
-}
-.duo-cap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 20px 10px 9px;
-  background: linear-gradient(transparent, rgb(0 0 0 / .74));
-  color: #FFFFFF;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.duo-cap strong { font-size: 14px; line-height: 1.2; }
-.duo-cap span { font-size: 11.5px; color: rgb(255 255 255 / .82); }
-
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-@media (min-width: 640px) {
-  .stats-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-.stat-box {
-  background: rgb(255 255 255 / .11);
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.stat-num {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.stat-label {
-  font-size: 12px;
-  color: rgb(255 255 255 / .76);
-}
-
-.card {
-  background: var(--card);
-  border-radius: var(--radius-card);
-  padding: 20px;
+  max-width: 340px;
+  border-top: 2px solid #0F0F10;
+  padding-top: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-.section-head {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.gate-kicker { font-size: 12px; font-weight: 700; color: #5A5D63; letter-spacing: 0.04em; }
+.gate-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
+.gate-desc { margin: 0; font-size: 13.5px; color: #5A5D63; }
+.gate-form { display: flex; gap: 8px; margin-top: 4px; }
+.gate-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #0F0F10;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  background: #FFFFFF;
+  color: #0F0F10;
 }
-.section-head h2 {
-  margin: 0;
-  font-size: 18px;
+.gate-btn {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid #0F0F10;
+  background: #0F0F10;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  cursor: pointer;
 }
-.section-head p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--quiet);
-}
+.gate-err { min-height: 18px; font-size: 12.5px; color: #B42318; margin: 0; }
 
-.speakers-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+/* Page Layout */
+.page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px 20px calc(56px + env(safe-area-inset-bottom));
 }
-@media (min-width: 720px) {
-  .speakers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.speaker-box {
-  background: var(--fill);
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.speaker-head {
+.topbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
 }
-.speaker-avatar {
-  width: 64px;
-  height: 76px;
-  border-radius: 12px;
+.brand { font-weight: 800; letter-spacing: -0.02em; }
+.brand-meta { color: var(--muted); font-size: 12.5px; }
+
+/* Hero */
+.hero {
+  padding: 40px 0 36px;
+  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+@media (min-width: 780px) {
+  .hero {
+    padding: 58px 0 48px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: end;
+  }
+}
+.hero-left { display: flex; flex-direction: column; gap: 16px; }
+.hero-kicker { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.hero h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+@media (min-width: 780px) { .hero h1 { font-size: 42px; } }
+.hero-lead { margin: 0; font-size: 15.5px; color: var(--muted); max-width: 520px; }
+.hero-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.duo-frame { display: flex; flex-direction: column; gap: 8px; }
+.duo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 16%;
-  flex-shrink: 0;
-  background: var(--card);
+  display: block;
+  background: var(--surface);
+  filter: grayscale(100%) contrast(1.04);
 }
-.speaker-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.speaker-name {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.speaker-role {
-  font-size: 13px;
-  color: var(--quiet);
-  font-weight: 600;
-}
-.speaker-fit {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.career-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.career-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-.career-tag {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
+.duo-label { display: flex; flex-direction: column; gap: 1px; border-top: 1px solid var(--line); padding-top: 8px; }
+.duo-label strong { font-size: 14px; font-weight: 700; }
+.duo-label span { font-size: 12px; color: var(--muted); }
 
-.track-strip {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  min-width: 0;
-  scrollbar-width: none;
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
 }
-.track-strip::-webkit-scrollbar { display: none; }
-.track-btn {
+@media (min-width: 680px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { padding: 20px 14px 20px 0; display: flex; flex-direction: column; gap: 3px; }
+.stat-v { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.stat-k { font-size: 12.5px; color: var(--muted); }
+
+/* Sections */
+.sec { padding: 42px 0; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+@media (min-width: 780px) {
+  .sec-head-split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+.sec-num { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.sec-head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+.sec-head p { margin: 0; font-size: 14px; color: var(--muted); max-width: 440px; }
+
+/* Track tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab {
   appearance: none;
-  border: 0;
-  background: var(--fill);
-  color: var(--text);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
-  padding: 0 14px;
-  min-height: 44px;
-  border-radius: 999px;
-  white-space: nowrap;
+  padding: 0 15px;
+  min-height: 40px;
   cursor: pointer;
-  transition: transform 120ms ease-out, opacity 120ms ease-out, background 150ms ease-out;
 }
-.track-btn:active { transform: scale(.97); }
-.track-btn.active {
-  background: var(--key);
-  color: var(--on-key);
-}
-.track-summary {
-  background: var(--fill);
-  border-radius: var(--radius-inner);
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.track-summary strong { font-size: 14.5px; }
-.track-summary span { font-size: 13.5px; color: var(--quiet); }
+.tab.active { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
+.tab-note { background: var(--surface); padding: 14px 18px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.tab-note strong { color: var(--ink); margin-right: 8px; }
 
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.step {
-  background: var(--fill);
-  border-radius: var(--radius-inner);
-  overflow: hidden;
-  transition: opacity 150ms ease-out;
-}
-.step.dim { opacity: .42; }
-.step-head {
+/* Process rows */
+.proc-list { display: flex; flex-direction: column; }
+.proc { border-top: 1px solid var(--line); transition: opacity 150ms ease; }
+.proc:last-child { border-bottom: 1px solid var(--line); }
+.proc.dim { opacity: 0.34; }
+.proc-btn {
   appearance: none;
   border: 0;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   width: 100%;
   text-align: left;
-  padding: 14px 16px;
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  gap: 14px;
+  align-items: start;
   cursor: pointer;
   font: inherit;
 }
-.step-head:active { transform: scale(.99); }
-.step-num {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.proc-no { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.proc-title-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.proc-title { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+.proc-sub { font-size: 13px; color: var(--muted); }
+.proc-toggle { font-size: 20px; font-weight: 400; line-height: 1; color: var(--muted); padding-top: 2px; }
+.proc-body { display: none; padding: 0 0 22px 60px; flex-direction: column; gap: 14px; }
+.proc.open .proc-body { display: flex; }
+@media (min-width: 780px) {
+  .proc-body { display: none; grid-template-columns: 1.2fr 0.8fr; gap: 28px; }
+  .proc.open .proc-body { display: grid; }
+}
+.proc-desc { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.6; }
+.out-box { display: flex; flex-direction: column; gap: 6px; }
+.out-label { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.out-list { margin: 0; padding-left: 16px; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
+
+/* 3 columns */
+.cols-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 740px) { .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+.col-item { border-top: 1.5px solid var(--line-strong); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.col-tag { font-size: 12px; font-weight: 700; color: var(--muted); }
+.col-item h3 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; }
+.col-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* Speakers */
+.speakers { display: grid; grid-template-columns: 1fr; gap: 28px; }
+@media (min-width: 780px) { .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; } }
+.spk { border-top: 1.5px solid var(--line-strong); padding-top: 18px; display: flex; flex-direction: column; gap: 16px; }
+.spk-head { display: flex; align-items: center; gap: 14px; }
+.spk-head img {
+  width: 68px;
+  height: 82px;
+  object-fit: cover;
+  object-position: center 16%;
+  background: var(--surface);
+  filter: grayscale(100%) contrast(1.04);
   flex-shrink: 0;
 }
-.step-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.step-title { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-.step-sub { font-size: 12.5px; color: var(--quiet); }
-.glyph {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  color: var(--quiet);
-  transition: transform 160ms ease-out;
-}
-.step.open .glyph-chev { transform: rotate(180deg); }
-.step-body {
-  display: none;
-  padding: 0 16px 16px 58px;
-  flex-direction: column;
-  gap: 12px;
-}
-.step.open .step-body { display: flex; }
-.step-desc { margin: 0; font-size: 14px; }
-.deliver-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.deliver-pill {
-  font-size: 12.5px;
-  color: var(--text);
-  background: var(--card);
-  padding: 5px 10px;
-  border-radius: 999px;
-}
-
-.promise-list {
-  display: flex;
-  flex-direction: column;
+.spk-id { display: flex; flex-direction: column; gap: 2px; }
+.spk-id strong { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.spk-id .role { font-size: 13.5px; color: var(--muted); }
+.spk-id .part { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+.cv-table { display: flex; flex-direction: column; }
+.cv-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
   gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.45;
 }
-.promise-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 14px;
-}
-.promise-row .glyph { color: var(--accent); margin-top: 3px; }
+.cv-row span:first-child { font-weight: 700; color: var(--muted); font-size: 12px; padding-top: 2px; }
 
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.faq-item {
-  background: var(--fill);
-  border-radius: var(--radius-inner);
-  overflow: hidden;
-}
+/* FAQ */
+.faq { display: flex; flex-direction: column; }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
 .faq-q {
   appearance: none;
   border: 0;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   width: 100%;
   text-align: left;
-  padding: 14px 16px;
-  min-height: 48px;
+  padding: 18px 0;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font: inherit;
-  font-size: 14.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.faq-item.open .glyph-chev { transform: rotate(180deg); }
-.faq-a {
-  display: none;
-  padding: 0 16px 14px;
-  font-size: 13.5px;
-  color: var(--quiet);
-}
-.faq-item.open .faq-a { display: block; }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-@media (min-width: 640px) {
-  .contact-grid { grid-template-columns: 1fr 1fr; }
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.field label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--quiet);
-}
-.field input, .field select, .field textarea {
-  appearance: none;
-  border: 0;
-  background: var(--fill);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  width: 100%;
-}
-.field textarea { min-height: 92px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus {
-  outline: 2px solid var(--key);
-  outline-offset: -2px;
-}
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.btn-primary, .btn-secondary {
-  appearance: none;
-  border: 0;
-  cursor: pointer;
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 46px;
-  padding: 0 18px;
-  border-radius: 12px;
-  font: inherit;
-  font-size: 14.5px;
-  font-weight: 700;
-  text-decoration: none;
-  flex: 1 1 200px;
-}
-.btn-primary { background: var(--key); color: var(--on-key); }
-.btn-secondary { background: var(--fill); color: var(--text); }
-.copy-status {
-  font-size: 13px;
-  color: var(--quiet);
-  text-align: center;
-  min-height: 18px;
-}
-.draft-note {
-  font-size: 12.5px;
-  color: var(--quiet);
-  text-align: center;
-  margin: 0;
-}
-footer {
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--quiet);
-  padding: 6px 0 8px;
-}
-body.locked .wrap { display: none; }
-.gate {
-  position: fixed;
-  inset: 0;
-  background: var(--ground);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 9999;
-}
-body:not(.locked) .gate { display: none; }
-.gate-card {
-  width: 100%;
-  max-width: 360px;
-  background: var(--card);
-  border-radius: 20px;
-  padding: 28px 24px 24px;
-  display: flex;
-  flex-direction: column;
   gap: 14px;
-  text-align: center;
-}
-.gate-card h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.gate-card p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--quiet);
-}
-.gate-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.gate-input {
-  appearance: none;
-  border: 0;
-  background: var(--fill);
-  color: var(--text);
-  font: inherit;
-  font-size: 18px;
-  letter-spacing: 0.22em;
-  text-align: center;
-  padding: 13px 16px;
-  border-radius: 12px;
-  width: 100%;
-}
-.gate-input:focus {
-  outline: 2px solid var(--key);
-  outline-offset: -2px;
-}
-.gate-btn {
-  appearance: none;
-  border: 0;
-  background: var(--key);
-  color: var(--on-key);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
-  min-height: 46px;
-  border-radius: 12px;
   cursor: pointer;
 }
-.gate-err {
-  font-size: 13px;
-  color: var(--quiet);
-  min-height: 18px;
+.faq-sign { font-size: 18px; color: var(--muted); flex-shrink: 0; }
+.faq-a { display: none; padding: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 720px; }
+.faq-item.open .faq-a { display: block; }
+
+/* Contact */
+.contact-box { background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.contact-pre {
   margin: 0;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.6;
 }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+}
+.btn-line { background: transparent; color: var(--ink); }
+.copy-msg { font-size: 12.5px; color: var(--muted); align-self: center; }
+.foot-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
 </style>
 </head>
-<body class="locked">
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="gate-card">
-    <h2 id="gateTitle">비공개 초안 페이지</h2>
-    <p>열람하려면 비밀번호를 입력해 주세요.</p>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <span class="gate-kicker">PRIVATE PREVIEW</span>
+    <h2 class="gate-title">AI 문해력 커리큘럼</h2>
+    <p class="gate-desc">공동 기획 확인용 초안입니다. 암호를 입력해 주세요.</p>
     <form class="gate-form" id="gateForm" autocomplete="off">
-      <input class="gate-input" id="gateInput" type="password" inputmode="numeric" placeholder="••••" aria-label="비밀번호" required>
+      <input class="gate-input" id="gateInput" type="password" inputmode="numeric" placeholder="암호 입력" aria-label="암호 입력">
       <button class="gate-btn" type="submit">열기</button>
     </form>
-    <p class="gate-err" id="gateErr" aria-live="polite"></p>
+    <p class="gate-err" id="gateErr"></p>
   </div>
 </div>
-<div class="wrap">
+
+<div class="page" id="app" style="display:none;">
+  <header class="topbar">
+    <span class="brand">AI LITERACY · 이선미 × 여도은</span>
+    <span class="brand-meta">공동 기획 초안 · v3</span>
+  </header>
+
   <section class="hero">
-    <div class="hero-top">
-      <div class="hero-copy">
-        <span class="hero-tag">공동 기획 초안 · 이선미 × 여도은</span>
-        <h1>불안의 시대, AI를 제대로 부리기 위한 문해력</h1>
-        <p>17년 차 시사교양 PD와 18년 차 경제 전문 앵커가 함께 묻고 검증합니다. 툴 버튼부터 외우는 강의가 아니라, AI 시대에 살아남는 질문·팩트체크·기획의 기준을 토크와 워크숍으로 나눕니다.</p>
-      </div>
-      <div class="hero-duo">
-        <div class="duo-tile">
-          <img src="profile.jpg" alt="이선미 PD">
-          <div class="duo-cap">
-            <strong>이선미</strong>
-            <span>시사교양 PD · 기획·검증</span>
-          </div>
-        </div>
-        <div class="duo-tile">
-          <img src="yeodoeun.jpg" alt="여도은 앵커">
-          <div class="duo-cap">
-            <strong>여도은</strong>
-            <span>경제 앵커 · 진행·대담</span>
-          </div>
-        </div>
-      </div>
+    <div class="hero-left">
+      <span class="hero-kicker">진행 과정 · PD × 경제 앵커</span>
+      <h1>불안의 시대, AI를 제대로 부리기 위한 문해력</h1>
+      <p class="hero-lead">진단부터 질문 설계, 팩트체크, 결과물 실습까지 다섯 단계로 진행합니다. 툴 기능 암기를 덜어내고, 현재 상황에 필요한 단계부터 시작할 수 있습니다.</p>
     </div>
-    <div class="stats-row">
-      <div class="stat-box">
-        <span class="stat-num">35년</span>
-        <span class="stat-label">두 사람 합산 방송 경력</span>
+    <div class="hero-duo">
+      <div class="duo-frame">
+        <img src="profile.jpg" alt="이선미 PD">
+        <div class="duo-label">
+          <strong>이선미</strong>
+          <span>시사교양 PD · 기획·검증</span>
+        </div>
       </div>
-      <div class="stat-box">
-        <span class="stat-num">PD × 앵커</span>
-        <span class="stat-label">기획·검증과 대담의 조합</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num">5단계</span>
-        <span class="stat-label">진단→검증→실습 모듈</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num">3권</span>
-        <span class="stat-label">경제·라이프 저서·공저</span>
+      <div class="duo-frame">
+        <img src="yeodoeun.jpg" alt="여도은 앵커">
+        <div class="duo-label">
+          <strong>여도은</strong>
+          <span>경제 앵커 · 진행·대담</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="section-head">
+  <div class="stats">
+    <div class="stat"><span class="stat-v">35년</span><span class="stat-k">합산 방송 제작·진행 경력</span></div>
+    <div class="stat"><span class="stat-v">5단계</span><span class="stat-k">진단~회고 모듈형 구조</span></div>
+    <div class="stat"><span class="stat-v">3권</span><span class="stat-k">경제·라이프 저서·공저</span></div>
+    <div class="stat"><span class="stat-v">3트랙</span><span class="stat-k">토크 · 학생 · 기관 맞춤</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head sec-head-split">
+      <div>
+        <span class="sec-num">01 / PROCESS</span>
+        <h2>다섯 단계의 진행 내용과 산출물</h2>
+      </div>
+      <p>형식 탭을 고르면 해당 과정에 포함되는 단계만 선명하게 표시됩니다.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="진행 형식">
+      <button class="tab active" type="button" data-track="all">전체 5단계</button>
+      <button class="tab" type="button" data-track="talk">소규모 토크·대담 (60분)</button>
+      <button class="tab" type="button" data-track="student">초5~중등 (4차시)</button>
+      <button class="tab" type="button" data-track="org">기업·기관 특강</button>
+    </div>
+    <div class="tab-note" id="trackNote">
+      <strong>전체 5단계</strong>현재 상태를 먼저 점검한 뒤 필요한 단계만 이어서 진행할 수 있습니다.
+    </div>
+
+    <div class="proc-list">
+      <article class="proc open" data-tracks="all,talk,student,org">
+        <button class="proc-btn" type="button" aria-expanded="true">
+          <span class="proc-no">01</span>
+          <span class="proc-title-wrap">
+            <span class="proc-title">현재 점검 · AI 답변 신뢰 습관 진단</span>
+            <span class="proc-sub">오프닝 대담 · 진단 미션</span>
+          </span>
+          <span class="proc-toggle">−</span>
+        </button>
+        <div class="proc-body">
+          <p class="proc-desc">지금 AI 뉴스와 답변을 어디까지 그대로 믿고 있는지 짧은 질문으로 점검합니다. 무엇이 막히는지 확인하고 시작해야 불필요한 툴 공부를 뺄 수 있습니다.</p>
+          <div class="out-box">
+            <span class="out-label">제공 산출물</span>
+            <ul class="out-list">
+              <li>AI 활용 습관 체크표</li>
+              <li>오해하기 쉬운 AI 뉴스 유형 정리</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="proc" data-tracks="all,talk,student,org">
+        <button class="proc-btn" type="button" aria-expanded="false">
+          <span class="proc-no">02</span>
+          <span class="proc-title-wrap">
+            <span class="proc-title">질문 설계 · 이야기를 확장하는 사고력</span>
+            <span class="proc-sub">핵심 질문 만들기 · 관점 구조화</span>
+          </span>
+          <span class="proc-toggle">+</span>
+        </button>
+        <div class="proc-body">
+          <p class="proc-desc">인터뷰와 기획에서 써 온 질문법을 AI에 옮깁니다. 막연한 요청 대신 맥락과 조건을 쪼개 물어 원하는 깊이의 답을 끌어냅니다.</p>
+          <div class="out-box">
+            <span class="out-label">제공 산출물</span>
+            <ul class="out-list">
+              <li>핵심 질문 트리</li>
+              <li>한 장 기획 메모</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="proc" data-tracks="all,talk,student,org">
+        <button class="proc-btn" type="button" aria-expanded="false">
+          <span class="proc-no">03</span>
+          <span class="proc-title-wrap">
+            <span class="proc-title">검증과 판별 · AI 팩트체크</span>
+            <span class="proc-sub">핵심 모듈 · 근거·출처·숫자 대조</span>
+          </span>
+          <span class="proc-toggle">+</span>
+        </button>
+        <div class="proc-body">
+          <p class="proc-desc">AI 답변과 보도자료 속 과장·누락·오류를 직접 찾아냅니다. 공식 원문과 숫자를 대조해 믿을 정보와 거를 정보를 구분하는 기준을 세웁니다.</p>
+          <div class="out-box">
+            <span class="out-label">제공 산출물</span>
+            <ul class="out-list">
+              <li>팩트체크 검증 체크리스트</li>
+              <li>오류·과장 판별 사례집</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="proc" data-tracks="all,student">
+        <button class="proc-btn" type="button" aria-expanded="false">
+          <span class="proc-no">04</span>
+          <span class="proc-title-wrap">
+            <span class="proc-title">결과물 실습 · 짧은 영상으로 표현하기</span>
+            <span class="proc-sub">선택 실습 · 영상 제작은 하위 도구</span>
+          </span>
+          <span class="proc-toggle">+</span>
+        </button>
+        <div class="proc-body">
+          <p class="proc-desc">검증된 내 생각을 30~60초 영상 하나로 옮겨 봅니다. 유행하는 툴 버튼 암기 대신, 기획이 화면과 말로 정리되는 원리에 집중합니다.</p>
+          <div class="out-box">
+            <span class="out-label">제공 산출물</span>
+            <ul class="out-list">
+              <li>짧은 영상 결과물 1편</li>
+              <li>스토리보드 및 제작 기준</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="proc" data-tracks="all,talk,org">
+        <button class="proc-btn" type="button" aria-expanded="false">
+          <span class="proc-no">05</span>
+          <span class="proc-title-wrap">
+            <span class="proc-title">라이브 Q&amp;A · 내 기준 한 장 정리</span>
+            <span class="proc-sub">마무리 대담 · 재사용 가이드</span>
+          </span>
+          <span class="proc-toggle">+</span>
+        </button>
+        <div class="proc-body">
+          <p class="proc-desc">참여자의 실제 업무·육아·투자 고민을 현장에서 대담으로 풀고, 돌아가서 바로 꺼내 쓸 수 있는 나만의 AI 검증 기준 한 장으로 마칩니다.</p>
+          <div class="out-box">
+            <span class="out-label">제공 산출물</span>
+            <ul class="out-list">
+              <li>참여자 Q&amp;A 핵심 요약</li>
+              <li>AI 사용·검증 기준 1장</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">02 / PATHWAYS</span>
+      <h2>상황에 따라 진행 순서가 달라집니다</h2>
+    </div>
+    <div class="cols-3">
+      <div class="col-item">
+        <span class="col-tag">가장 많은 경우 · 60분</span>
+        <h3>툴은 써 봤는데 결과물이 얕다면</h3>
+        <p>01 점검 후 02 질문 설계와 03 팩트체크, 05 라이브 Q&amp;A 중심으로 압축합니다.</p>
+      </div>
+      <div class="col-item">
+        <span class="col-tag">학생 실습형 · 4차시</span>
+        <h3>초5~중등 첫 AI 문해력 수업이라면</h3>
+        <p>01 진단 → 02 질문 놀이 → 03 사건파일 검증 → 04 짧은 영상 결과물로 완성합니다.</p>
+      </div>
+      <div class="col-item">
+        <span class="col-tag">기관·기업 맞춤형</span>
+        <h3>실무 기준과 보안 감각이 필요하다면</h3>
+        <p>01 현황 점검 → 03 오류·과장 판별 → 05 내부 사용 기준 한 장 정리로 구성합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">03 / PRINCIPLES</span>
+      <h2>진행하는 세 가지 원칙</h2>
+    </div>
+    <div class="cols-3">
+      <div class="col-item">
+        <span class="col-tag">원칙 01</span>
+        <h3>진단이 먼저입니다</h3>
+        <p>무엇이 막히는지 모른 채 기능만 쌓으면 시간과 비용만 커집니다. 현재 습관을 먼저 확인합니다.</p>
+      </div>
+      <div class="col-item">
+        <span class="col-tag">원칙 02</span>
+        <h3>툴 기능 암기는 뺍니다</h3>
+        <p>서비스 인터페이스는 몇 달마다 바뀌지만, 질문하고 근거를 확인하는 문해력은 남습니다.</p>
+      </div>
+      <div class="col-item">
+        <span class="col-tag">원칙 03</span>
+        <h3>결과물로 확인합니다</h3>
+        <p>막연한 감상 대신 체크리스트, 기획 메모, 짧은 영상처럼 손에 남는 산출물로 끝냅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">04 / SPEAKERS</span>
       <h2>함께 만드는 두 사람</h2>
-      <p>언론 현장에서 질문하고 검증하고 진행해 온 두 사람이 각자의 역할을 나눠 맡습니다.</p>
     </div>
-    <div class="speakers-grid">
-      <div class="speaker-box">
-        <div class="speaker-head">
-          <img class="speaker-avatar" src="profile.jpg" alt="이선미">
-          <div class="speaker-meta">
-            <span class="speaker-name">이선미</span>
-            <span class="speaker-role">시사교양 PD · 매일경제TV 차장대우</span>
-            <span class="speaker-fit">담당: 커리큘럼 설계 · AI 검증 · 실습 워크숍</span>
+    <div class="speakers">
+      <div class="spk">
+        <div class="spk-head">
+          <img src="profile.jpg" alt="이선미">
+          <div class="spk-id">
+            <strong>이선미</strong>
+            <span class="role">시사교양 PD · 매일경제TV 차장대우</span>
+            <span class="part">커리큘럼 설계 · AI 검증 · 워크숍</span>
           </div>
         </div>
-        <div class="career-list">
-          <div class="career-row"><span class="career-tag">현직</span><span>매일경제TV 〈경제토크쇼 픽〉 제작</span></div>
-          <div class="career-row"><span class="career-tag">JTBC</span><span>〈정관용라이브〉 · 〈밤샘토론〉 · 〈정치부회의〉 (9년)</span></div>
-          <div class="career-row"><span class="career-tag">방송</span><span>채널A 〈뉴스탑텐〉 · tvN 〈백지연의 피플인사이드〉 · 팍스경제TV 공채</span></div>
-          <div class="career-row"><span class="career-tag">학력</span><span>서울여대 국어국문학과 · 홍익대 국제디자인전문대학원</span></div>
-          <div class="career-row"><span class="career-tag">저서</span><span>《경제토크쇼 픽》(공저, 매일경제신문사, 2025)</span></div>
-          <div class="career-row"><span class="career-tag">AI</span><span>지피터스 AI 스터디 수료 · 팩트체크 워크숍 프로토타입 개발</span></div>
+        <div class="cv-table">
+          <div class="cv-row"><span>현직</span><span>매일경제TV 〈경제토크쇼 픽〉 제작</span></div>
+          <div class="cv-row"><span>JTBC</span><span>〈정관용라이브〉 · 〈밤샘토론〉 · 〈정치부회의〉 (9년)</span></div>
+          <div class="cv-row"><span>방송</span><span>채널A 〈뉴스탑텐〉 · tvN 〈백지연의 피플인사이드〉 · 팍스경제TV 공채</span></div>
+          <div class="cv-row"><span>학력</span><span>서울여대 국어국문학과 · 홍익대 국제디자인전문대학원</span></div>
+          <div class="cv-row"><span>저서</span><span>《경제토크쇼 픽》(공저, 매일경제신문사, 2025)</span></div>
+          <div class="cv-row"><span>AI</span><span>지피터스 AI 스터디 수료 · 팩트체크 워크숍 프로토타입 개발</span></div>
         </div>
       </div>
 
-      <div class="speaker-box">
-        <div class="speaker-head">
-          <img class="speaker-avatar" src="yeodoeun.jpg" alt="여도은">
-          <div class="speaker-meta">
-            <span class="speaker-name">여도은</span>
-            <span class="speaker-role">경제 전문 앵커 · 삼프로TV</span>
-            <span class="speaker-fit">담당: 토크 대담 진행 · 청중 질의 · 행사 운영</span>
+      <div class="spk">
+        <div class="spk-head">
+          <img src="yeodoeun.jpg" alt="여도은">
+          <div class="spk-id">
+            <strong>여도은</strong>
+            <span class="role">경제 전문 앵커 · 삼프로TV</span>
+            <span class="part">토크 대담 진행 · 청중 질의 · 행사 운영</span>
           </div>
         </div>
-        <div class="career-list">
-          <div class="career-row"><span class="career-tag">현직</span><span>삼프로TV 〈월스트리트 모닝 브리핑·아침앤투자·주말인터뷰〉</span></div>
-          <div class="career-row"><span class="career-tag">디지털</span><span>현대자동차그룹 〈현대진행형〉 진행</span></div>
-          <div class="career-row"><span class="career-tag">방송</span><span>매일경제TV 〈오늘장 탑5〉 · MTN · 이데일리TV · SBS CNBC · 팍스TV</span></div>
-          <div class="career-row"><span class="career-tag">학력</span><span>서울여대 언론영상학 학사</span></div>
-          <div class="career-row"><span class="career-tag">저서</span><span>《N잡러의 돈은 잠들지 않는다》(2021) · 《스타일링 마이 라이프》(2014)</span></div>
-          <div class="career-row"><span class="career-tag">행사</span><span>(주)디에스덕성 행사 기획·운영 · 금융 세미나/포럼 MC</span></div>
+        <div class="cv-table">
+          <div class="cv-row"><span>현직</span><span>삼프로TV 〈월스트리트 모닝 브리핑·아침앤투자·주말인터뷰〉</span></div>
+          <div class="cv-row"><span>디지털</span><span>현대자동차그룹 〈현대진행형〉 진행</span></div>
+          <div class="cv-row"><span>방송</span><span>매일경제TV 〈오늘장 탑5〉 · MTN · 이데일리TV · SBS CNBC · 팍스TV</span></div>
+          <div class="cv-row"><span>학력</span><span>서울여대 언론영상학 학사</span></div>
+          <div class="cv-row"><span>저서</span><span>《N잡러의 돈은 잠들지 않는다》(2021) · 《스타일링 마이 라이프》(2014)</span></div>
+          <div class="cv-row"><span>행사</span><span>(주)디에스덕성 행사 기획·운영 · 금융 세미나/포럼 MC</span></div>
         </div>
       </div>
     </div>
-    <p class="draft-note">※ 공동 기획 초안입니다. 외부 공개 전 두 분의 문구·사진·연락처 사용 범위를 최종 확인해 주세요.</p>
+    <p class="foot-note">※ 공동 기획 초안입니다. 외부 공개 전 두 분의 문구·사진·연락처 사용 범위를 최종 확인해 주세요.</p>
   </section>
 
-  <section class="card">
-    <div class="section-head">
-      <h2>어떤 형식으로 진행하나요?</h2>
-      <p>탭을 누르면 해당 형식에 맞는 진행 단계를 강조해 보여 드립니다.</p>
-    </div>
-    <div class="track-strip" role="tablist" aria-label="형식 선택">
-      <button class="track-btn active" type="button" data-track="all">전체 5단계</button>
-      <button class="track-btn" type="button" data-track="talk">소규모 토크·대담 (60분)</button>
-      <button class="track-btn" type="button" data-track="student">초5~중등 (4차시)</button>
-      <button class="track-btn" type="button" data-track="org">기업·기관 특강</button>
-    </div>
-    <div class="track-summary" id="trackSummary">
-      <strong>전체 5단계 · 토크 &amp; 워크숍 통합 구조</strong>
-      <span>가벼운 대담으로 문을 열고, 필요하면 진단·팩트체크·실습 단계까지 이어서 설계할 수 있습니다.</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="section-head">
-      <h2>진행 과정과 남는 산출물</h2>
-      <p>각 단계를 눌러 세부 내용과 참여 후 손에 남는 결과물을 확인하세요.</p>
-    </div>
-    <div class="steps">
-      <article class="step open" data-tracks="all,talk,student,org">
-        <button class="step-head" type="button" aria-expanded="true">
-          <span class="step-num">01</span>
-          <span class="step-main">
-            <span class="step-title">현재 점검 · AI 뉴스와 답변 어떻게 믿고 있나</span>
-            <span class="step-sub">오프닝 대담 / 진단 미션</span>
-          </span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="step-body">
-          <p class="step-desc">언론인 두 사람이 현장에서 겪는 AI 혼란을 짚고, 참여자가 지금 AI 답변을 어디까지 그대로 믿고 있는지 짧은 질문으로 점검합니다.</p>
-          <div class="deliver-list">
-            <span class="deliver-pill">AI 활용 습관 체크표</span>
-            <span class="deliver-pill">오해하기 쉬운 AI 뉴스 유형</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-tracks="all,talk,student,org">
-        <button class="step-head" type="button" aria-expanded="false">
-          <span class="step-num">02</span>
-          <span class="step-main">
-            <span class="step-title">질문 설계 · 이야기를 확장하는 사고력</span>
-            <span class="step-sub">핵심 질문 만들기</span>
-          </span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="step-body">
-          <p class="step-desc">인터뷰와 기획에서 검증된 질문법을 AI에 그대로 옮깁니다. 막연한 요구 대신 관점과 맥락을 쪼개 물어 원하는 깊이를 끌어냅니다.</p>
-          <div class="deliver-list">
-            <span class="deliver-pill">핵심 질문 트리</span>
-            <span class="deliver-pill">한 장 기획 메모</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-tracks="all,talk,student,org">
-        <button class="step-head" type="button" aria-expanded="false">
-          <span class="step-num">03</span>
-          <span class="step-main">
-            <span class="step-title">검증과 판별 · AI 팩트체크</span>
-            <span class="step-sub">근거·출처·숫자 대조</span>
-          </span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="step-body">
-          <p class="step-desc">AI 답변과 뉴스 보도자료 속 과장·누락·오류를 직접 찾아냅니다. 공식 원문과 숫자를 대조해 믿을 정보와 거를 정보를 구분합니다.</p>
-          <div class="deliver-list">
-            <span class="deliver-pill">팩트체크 검증 체크리스트</span>
-            <span class="deliver-pill">오류·과장 판별 사례</span>
-            <span class="deliver-pill">사건파일 01 · 웹 실습형 모듈</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-tracks="all,student">
-        <button class="step-head" type="button" aria-expanded="false">
-          <span class="step-num">04</span>
-          <span class="step-main">
-            <span class="step-title">결과물 실습 · 짧은 영상으로 표현하기</span>
-            <span class="step-sub">선택/실습 · 영상 제작은 하위 툴</span>
-          </span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="step-body">
-          <p class="step-desc">검증된 내 생각을 짧은 영상 하나로 꺼내 봅니다. 특정 툴 기능 암기 대신 기획이 화면과 말로 옮겨지는 원리에 집중합니다.</p>
-          <div class="deliver-list">
-            <span class="deliver-pill">30~60초 결과물 1편</span>
-            <span class="deliver-pill">스토리보드 · 제작 기준</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="step" data-tracks="all,talk,org">
-        <button class="step-head" type="button" aria-expanded="false">
-          <span class="step-num">05</span>
-          <span class="step-main">
-            <span class="step-title">라이브 Q&amp;A · 내 기준 한 장 남기기</span>
-            <span class="step-sub">마무리 대담 · 재사용 가이드</span>
-          </span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="step-body">
-          <p class="step-desc">참여자의 실제 업무·육아·투자 고민을 현장에서 대담으로 풀고, 돌아가서 바로 쓸 수 있는 나만의 AI 검증 기준 한 장으로 마무리합니다.</p>
-          <div class="deliver-list">
-            <span class="deliver-pill">참여자 Q&amp;A 정리</span>
-            <span class="deliver-pill">AI 사용 기준 한 장</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="section-head">
-      <h2>세 가지 원칙</h2>
-    </div>
-    <div class="promise-list">
-      <div class="promise-row">
-        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
-        <div><strong>홍보보다 현장 검증이 먼저입니다.</strong> 직접 써 보고 틀려 본 실제 사례로 이야기합니다.</div>
-      </div>
-      <div class="promise-row">
-        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
-        <div><strong>툴 기능 암기는 뺍니다.</strong> AI 서비스는 몇 달마다 바뀌지만, 질문하고 판별하는 힘은 남습니다.</div>
-      </div>
-      <div class="promise-row">
-        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
-        <div><strong>한 장의 기준을 남깁니다.</strong> 막연한 소감 대신 체크리스트·기획 메모·영상 결과물로 끝냅니다.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="section-head">
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">05 / FAQ</span>
       <h2>자주 묻는 질문</h2>
     </div>
-    <div class="faq-list">
+    <div class="faq">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">
           <span>왜 PD와 경제 앵커 두 사람이 함께하나요?</span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="faq-sign">+</span>
         </button>
-        <div class="faq-a">기획·팩트체크·AI 실습 설계에 강한 시사교양 PD와, 질문·진행·시장 감각에 강한 경제 앵커가 만나면 일방적 강의보다 훨씬 생생하고 균형 잡힌 대담이 됩니다.</div>
+        <div class="faq-a">기획·팩트체크·AI 실습 설계에 강한 시사교양 PD와 질문·진행·시장 감각에 강한 경제 앵커가 만나면, 일방적 강의보다 훨씬 생생하고 균형 잡힌 대담이 됩니다.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">
           <span>토크만 따로, 또는 실습만 따로도 가능한가요?</span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="faq-sign">+</span>
         </button>
-        <div class="faq-a">네. 30명 내외 소규모 대담(60분), 기관 특강, 초5~중등 4차시 실습형 워크숍 등 목적에 맞춰 단계를 고를 수 있습니다.</div>
+        <div class="faq-a">가능합니다. 30명 내외 소규모 대담(60분), 기관 특강, 초5~중등 4차시 실습형 워크숍 등 목적에 맞춰 단계를 고를 수 있습니다.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">
           <span>영상 제작은 왜 하위 실습으로 두나요?</span>
-          <svg class="glyph glyph-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="faq-sign">+</span>
         </button>
         <div class="faq-a">툴 사용법만 배우면 금방 낡습니다. 문해력과 기획을 큰 틀로 두고, 짧은 영상은 내 생각을 검증해 표현해 보는 도구로 씁니다.</div>
       </div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="section-head">
-      <h2>토크 · 워크숍 문의</h2>
-      <p>아래 항목을 채우면 메일에 바로 붙여 넣을 수 있는 문의 초안을 복사할 수 있습니다. (공개 전 실제 이메일 주소를 index.html에 입력해 주세요.)</p>
+  <section class="sec" style="border-bottom: 0; padding-bottom: 12px;">
+    <div class="sec-head">
+      <span class="sec-num">06 / CONTACT</span>
+      <h2>강의·토크 문의 양식</h2>
     </div>
-    <div class="contact-grid">
-      <div class="field">
-        <label for="orgName">소속 / 이름</label>
-        <input id="orgName" type="text" placeholder="예: ○○도서관 홍길동">
-      </div>
-      <div class="field">
-        <label for="programType">희망 형식</label>
-        <select id="programType">
-          <option>소규모 토크·대담 (60분)</option>
-          <option>초5~중등 4차시 워크숍</option>
-          <option>기업·기관 맞춤 특강</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="targetDate">희망 일정 / 인원</label>
-        <input id="targetDate" type="text" placeholder="예: 2027년 2월 중 · 약 30명">
-      </div>
-      <div class="field">
-        <label for="replyTo">회신 연락처</label>
-        <input id="replyTo" type="text" placeholder="이메일 또는 연락처">
+    <div class="contact-box">
+      <pre class="contact-pre" id="mailTemplate">[AI 문해력 토크·워크숍 문의]
+- 소속/기관명:
+- 희망 일정 및 장소:
+- 대상 및 인원:
+- 희망 형식 (토크 60분 / 학생 4차시 / 기관 특강):
+- 기타 요청 사항:</pre>
+      <div class="cta-row">
+        <button class="btn" type="button" id="copyBtn">문의 양식 복사</button>
+        <span class="copy-msg" id="copyMsg">※ 공개 전 CONTACT_EMAIL_HERE 주소를 연결해 주세요.</span>
       </div>
     </div>
-    <div class="field">
-      <label for="memo">추가 요청 사항</label>
-      <textarea id="memo" placeholder="참여 대상의 연령대, AI 사용 경험, 다루고 싶은 주제를 편하게 적어 주세요."></textarea>
-    </div>
-    <div class="btn-row">
-      <button class="btn-primary" type="button" id="copyDraftBtn">문의 메일 본문 복사</button>
-      <a class="btn-secondary" href="mailto:CONTACT_EMAIL_HERE?subject=AI%20%EB%AC%B8%ED%95%B4%EB%A0%A5%20%ED%86%A0%ED%81%AC%C2%B7%EC%9B%8C%ED%81%AC%EC%88%8D%20%EB%AC%B8%EC%9D%98">메일 앱 열기</a>
-    </div>
-    <div class="copy-status" id="copyStatus" aria-live="polite"></div>
   </section>
-
-  <footer>이선미 × 여도은 · AI 문해력 토크 &amp; 워크숍 (Draft)</footer>
 </div>
 
 <script>
-const TRACK_INFO = {
-  all: {
-    title: '전체 5단계 · 토크 & 워크숍 통합 구조',
-    desc: '가벼운 대담으로 문을 열고, 필요하면 진단·팩트체크·실습 단계까지 이어서 설계할 수 있습니다.'
-  },
-  talk: {
-    title: '소규모 토크·대담 · 60분 (비개발자 3040)',
-    desc: '01 현황 진단 → 02 질문법 → 03 AI 뉴스·답변 팩트체크 → 05 라이브 Q&A로 이어지는 대담형 구성입니다.'
-  },
-  student: {
-    title: '초5~중등 · 4차시 단일 강좌 (노트북 실습)',
-    desc: '01 진단 → 02 질문 설계 → 03 사건파일 팩트체크 → 04 짧은 영상 결과물로 이어지는 실습형 구성입니다.'
-  },
-  org: {
-    title: '기업·기관 특강 · 맞춤형 모듈',
-    desc: '행사 성격과 시간에 맞춰 01 오프닝·진단, 02 질문법, 03 오류 판별, 05 현장 Q&A로 구성합니다.'
+const TARGET_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+const UNLOCK_KEY = 'ai_literacy_unlocked_v1';
+
+function unlock() {
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('app').style.display = 'block';
+  try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
+}
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+try {
+  if (sessionStorage.getItem(UNLOCK_KEY) === '1') unlock();
+} catch (e) {}
+
+document.getElementById('gateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const val = document.getElementById('gateInput').value.trim();
+  const hex = await sha256Hex(val);
+  if (hex === TARGET_HASH) {
+    unlock();
+  } else {
+    document.getElementById('gateErr').textContent = '암호가 일치하지 않습니다.';
   }
+});
+
+const TRACK_INFO = {
+  all: ['전체 5단계', '현재 상태를 먼저 점검한 뒤 필요한 단계만 이어서 진행할 수 있습니다.'],
+  talk: ['소규모 토크·대담 (60분)', '01 점검 → 02 질문 설계 → 03 팩트체크 → 05 라이브 Q&A 중심으로 진행합니다.'],
+  student: ['초5~중등 (4차시)', '01 진단 → 02 질문 설계 → 03 사건파일 검증 → 04 짧은 영상 결과물로 완성합니다.'],
+  org: ['기업·기관 특강', '01 현황 점검 → 02 질문법 → 03 오류·과장 판별 → 05 내부 기준 정리로 압축합니다.']
 };
 
-document.querySelectorAll('.track-btn').forEach(btn => {
+document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', () => {
-    const track = btn.dataset.track;
-    document.querySelectorAll('.track-btn').forEach(b => b.classList.toggle('active', b === btn));
-    const info = TRACK_INFO[track];
-    const sum = document.getElementById('trackSummary');
-    sum.querySelector('strong').textContent = info.title;
-    sum.querySelector('span').textContent = info.desc;
-    document.querySelectorAll('.step').forEach(step => {
-      const tracks = (step.dataset.tracks || '').split(',');
-      const match = track === 'all' || tracks.includes(track);
-      step.classList.toggle('dim', !match);
+    const t = btn.dataset.track;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    const [title, desc] = TRACK_INFO[t];
+    document.getElementById('trackNote').innerHTML = `<strong>${title}</strong>${desc}`;
+    document.querySelectorAll('.proc').forEach(item => {
+      const list = (item.dataset.tracks || '').split(',');
+      item.classList.toggle('dim', !(t === 'all' || list.includes(t)));
     });
   });
 });
 
-document.querySelectorAll('.step-head').forEach(btn => {
+document.querySelectorAll('.proc-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    const item = btn.closest('.step');
+    const item = btn.closest('.proc');
     const open = item.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.proc-toggle').textContent = open ? '−' : '+';
   });
 });
 
@@ -959,64 +705,19 @@ document.querySelectorAll('.faq-q').forEach(btn => {
     const item = btn.closest('.faq-item');
     const open = item.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.faq-sign').textContent = open ? '−' : '+';
   });
 });
 
-document.getElementById('copyDraftBtn').addEventListener('click', async () => {
-  const org = document.getElementById('orgName').value.trim() || '(미입력)';
-  const type = document.getElementById('programType').value;
-  const date = document.getElementById('targetDate').value.trim() || '(미입력)';
-  const reply = document.getElementById('replyTo').value.trim() || '(미입력)';
-  const memo = document.getElementById('memo').value.trim() || '(미입력)';
-  const text = [
-    '[AI 문해력 토크·워크숍 문의]',
-    `소속/이름: ${org}`,
-    `희망 형식: ${type}`,
-    `희망 일정/인원: ${date}`,
-    `회신 연락처: ${reply}`,
-    `추가 요청: ${memo}`
-  ].join('\n');
-  const status = document.getElementById('copyStatus');
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const txt = document.getElementById('mailTemplate').textContent;
   try {
-    await navigator.clipboard.writeText(text);
-    status.textContent = '문의 본문을 복사했어요. 메일에 붙여 넣어 보내 주세요.';
-  } catch {
-    status.textContent = '자동 복사가 막혀 있어요. 내용을 직접 선택해 복사해 주세요.';
+    await navigator.clipboard.writeText(txt);
+    document.getElementById('copyMsg').textContent = '문의 양식을 복사했습니다.';
+  } catch (e) {
+    document.getElementById('copyMsg').textContent = '복사가 차단됐어요. 위 문구를 길게 눌러 복사해 주세요.';
   }
 });
-
-(function initGate() {
-  const TARGET_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
-  const KEY = 'ai_literacy_gate_ok';
-  const unlock = () => {
-    document.body.classList.remove('locked');
-    try { sessionStorage.setItem(KEY, '1'); } catch {}
-  };
-  try {
-    if (sessionStorage.getItem(KEY) === '1') {
-      unlock();
-      return;
-    }
-  } catch {}
-  document.getElementById('gateForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const val = document.getElementById('gateInput').value.trim();
-    const err = document.getElementById('gateErr');
-    try {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
-      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      if (hex === TARGET_HASH) {
-        unlock();
-      } else {
-        err.textContent = '비밀번호가 맞지 않아요. 다시 입력해 주세요.';
-        document.getElementById('gateInput').value = '';
-        document.getElementById('gateInput').focus();
-      }
-    } catch {
-      err.textContent = '브라우저에서 확인에 실패했어요. https 주소로 다시 열어 주세요.';
-    }
-  });
-})();
 </script>
 </body>
 </html>
