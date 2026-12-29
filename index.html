@@ -12,20 +12,20 @@
   --surface: #F6F7F9;
   --ink: #0F1012;
   --muted: #5A5E66;
-  --faint: #8E939C;
   --line: #E5E7EB;
   --line-strong: #0F1012;
   --accent: #3B6DFF;
   --accent-soft: #EEF3FF;
-  --stage: #0F1012;
-  --stage-ink: #FFFFFF;
-  --stage-muted: #A7ADB8;
-  --stage-line: rgba(255, 255, 255, 0.14);
+  --dark-bg: #0F1012;
+  --dark-surface: #181A1F;
+  --dark-ink: #FFFFFF;
+  --dark-muted: #A7ADB8;
+  --dark-line: rgba(255, 255, 255, 0.14);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: var(--bg);
+  background: var(--dark-bg);
   color: var(--ink);
   font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   font-variant-numeric: tabular-nums;
@@ -34,6 +34,7 @@ body {
   line-height: 1.55;
   -webkit-tap-highlight-color: transparent;
 }
+.nowrap { white-space: nowrap; }
 
 /* Passcode Gate */
 .gate {
@@ -57,9 +58,9 @@ body {
   flex-direction: column;
   gap: 14px;
 }
-.gate-kicker { font-size: 12px; font-weight: 700; color: var(--stage-muted); letter-spacing: 0.04em; }
+.gate-kicker { font-size: 12px; font-weight: 700; color: var(--dark-muted); letter-spacing: 0.04em; }
 .gate-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; }
-.gate-desc { margin: 0; font-size: 13.5px; color: var(--stage-muted); }
+.gate-desc { margin: 0; font-size: 13.5px; color: var(--dark-muted); }
 .gate-form { display: flex; gap: 8px; margin-top: 4px; }
 .gate-input {
   flex: 1;
@@ -86,78 +87,36 @@ body {
 }
 .gate-err { min-height: 18px; font-size: 12.5px; color: #FF8A80; margin: 0; }
 
+/* Full-bleed Band System */
+.band { width: 100%; }
+.band-dark { background: var(--dark-bg); color: var(--dark-ink); }
+.band-light { background: var(--bg); color: var(--ink); }
+.inner { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 780px) { .inner { padding: 0 28px; } }
+
 /* Dark Hero Stage */
-.stage-wrap {
-  background: var(--stage);
-  color: var(--stage-ink);
-  position: relative;
-  overflow: hidden;
-}
-.stage-inner {
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 18px 20px 38px;
-  position: relative;
-  z-index: 2;
-}
+.stage-inner { padding-top: 18px; padding-bottom: 42px; }
+@media (min-width: 820px) { .stage-inner { padding-top: 22px; padding-bottom: 52px; } }
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--stage-line);
+  border-bottom: 1px solid var(--dark-line);
   font-size: 13px;
 }
-.brand {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.brand-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-.brand-pill {
-  background: var(--accent);
-  color: #FFFFFF;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 4px 11px;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-}
+.brand { font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 8px; color: #FFFFFF; }
+.brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.brand-pill { background: var(--accent); color: #FFFFFF; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; letter-spacing: 0.02em; }
 
-.hero {
-  padding-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-@media (min-width: 820px) {
-  .stage-inner { padding: 22px 28px 48px; }
-  .hero {
-    padding-top: 44px;
-    gap: 36px;
-  }
-}
+.hero { padding-top: 32px; display: flex; flex-direction: column; gap: 28px; }
+@media (min-width: 820px) { .hero { padding-top: 44px; gap: 36px; } }
 .hero-left { display: flex; flex-direction: column; gap: 14px; max-width: 780px; }
-.hero-kicker { font-size: 13px; font-weight: 700; color: var(--stage-muted); letter-spacing: 0.02em; }
-.hero h1 {
-  margin: 0;
-  font-size: 32px;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-  text-wrap: balance;
-}
+.hero-kicker { font-size: 13px; font-weight: 700; color: var(--dark-muted); letter-spacing: 0.02em; }
+.hero h1 { margin: 0; font-size: 32px; line-height: 1.18; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; color: #FFFFFF; }
 @media (min-width: 820px) { .hero h1 { font-size: 48px; } }
-.hero-lead { margin: 0; font-size: 15.5px; color: var(--stage-muted); max-width: 680px; line-height: 1.62; }
+.hero-lead { margin: 0; font-size: 15.5px; color: var(--dark-muted); max-width: 680px; line-height: 1.62; }
 .glass-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .glass-pill {
   font-size: 12px;
@@ -172,19 +131,8 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* Seamless Hero Key Visual */
-.hero-composite-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.hero-composite-stage {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 2px;
-}
+.hero-composite-wrap { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.hero-composite-stage { position: relative; width: 100%; overflow: hidden; border-radius: 2px; }
 .hero-composite-stage::after {
   content: "";
   position: absolute;
@@ -194,35 +142,15 @@ body {
     linear-gradient(to bottom, rgba(15,16,18,0.0) 76%, #0F1012 100%),
     linear-gradient(to right, #0F1012 0%, rgba(15,16,18,0) 6%, rgba(15,16,18,0) 94%, #0F1012 100%);
 }
-.hero-composite-img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-}
-.hero-duo-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  border-top: 1px solid var(--stage-line);
-  padding: 9px 4px 0;
-}
+.hero-composite-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%; display: block; }
+.hero-duo-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--dark-line); padding: 9px 4px 0; }
 .hero-person { display: flex; flex-direction: column; gap: 1px; }
 .hero-person.right { text-align: right; }
 .hero-person strong { font-size: 14px; font-weight: 700; color: #FFFFFF; }
-.hero-person span { font-size: 11.5px; color: var(--stage-muted); }
+.hero-person span { font-size: 11.5px; color: var(--dark-muted); }
 
-/* White Body */
-.page {
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 0 20px calc(56px + env(safe-area-inset-bottom));
-}
-@media (min-width: 780px) { .page { padding: 0 24px calc(60px + env(safe-area-inset-bottom)); } }
-
-.stats-wrap { padding: 24px 0; border-bottom: 1px solid var(--line); }
+/* Stats strip */
+.stats-wrap { padding: 28px 0 26px; border-bottom: 1px solid var(--line); }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
 @media (min-width: 680px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .stat { border-top: 1.5px solid var(--line-strong); padding-top: 12px; display: flex; flex-direction: column; gap: 3px; }
@@ -231,14 +159,18 @@ body {
 .stat.accent .stat-v { color: var(--accent); }
 .stat-k { font-size: 12.5px; color: var(--muted); }
 
-.sec { padding: 42px 0; border-bottom: 1px solid var(--line); }
-.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+/* Sections */
+.sec { padding: 48px 0; }
+@media (min-width: 780px) { .sec { padding: 60px 0; } }
+.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px; }
 @media (min-width: 780px) {
   .sec-head-split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
 }
 .sec-num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
 .sec-head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+@media (min-width: 780px) { .sec-head h2 { font-size: 28px; } }
 .sec-head p { margin: 0; font-size: 14px; color: var(--muted); max-width: 440px; }
+.band-dark .sec-head p { color: var(--dark-muted); }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tab {
@@ -250,7 +182,7 @@ body {
   font-size: 13.5px;
   font-weight: 600;
   padding: 0 15px;
-  min-height: 40px;
+  min-height: 44px;
   cursor: pointer;
 }
 .tab.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
@@ -293,40 +225,28 @@ body {
 .out-label { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
 .out-list { margin: 0; padding-left: 16px; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
 
-.cols-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.cols-3 { display: grid; grid-template-columns: 1fr; gap: 22px; }
 @media (min-width: 740px) { .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
-.col-item { border-top: 1.5px solid var(--line-strong); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.col-item { border-top: 1.5px solid var(--line-strong); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.band-dark .col-item { border-top-color: rgba(255, 255, 255, 0.42); }
 .col-tag { font-size: 12px; font-weight: 700; color: var(--accent); }
-.col-item h3 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; }
+.col-item h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; }
 .col-item p { margin: 0; font-size: 14px; color: var(--muted); }
+.band-dark .col-item p { color: var(--dark-muted); }
 
 .speakers { display: grid; grid-template-columns: 1fr; gap: 28px; }
 @media (min-width: 780px) { .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; } }
-.spk { border-top: 1.5px solid var(--line-strong); padding-top: 18px; display: flex; flex-direction: column; gap: 16px; }
+.spk { border-top: 1.5px solid rgba(255, 255, 255, 0.45); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
 .spk-head { display: flex; align-items: center; gap: 14px; }
-.spk-head img {
-  width: 68px;
-  height: 82px;
-  object-fit: cover;
-  object-position: center 12%;
-  background: var(--surface);
-  flex-shrink: 0;
-}
+.spk-head img { width: 68px; height: 82px; object-fit: cover; object-position: center 12%; background: var(--dark-surface); flex-shrink: 0; }
 .spk-id { display: flex; flex-direction: column; gap: 2px; }
-.spk-id strong { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-.spk-id .role { font-size: 13.5px; color: var(--muted); }
-.spk-id .part { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 3px; }
+.spk-id strong { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+.spk-id .role { font-size: 13.5px; color: var(--dark-muted); }
+.spk-id .part { font-size: 12px; font-weight: 700; color: #7DA2FF; margin-top: 3px; }
 .cv-table { display: flex; flex-direction: column; }
-.cv-row {
-  display: grid;
-  grid-template-columns: 62px 1fr;
-  gap: 10px;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-.cv-row span:first-child { font-weight: 700; color: var(--muted); font-size: 12px; padding-top: 2px; }
+.cv-row { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--dark-line); font-size: 13.5px; line-height: 1.45; color: #E8ECF5; }
+.cv-row span:first-child { font-weight: 700; color: var(--dark-muted); font-size: 12px; padding-top: 2px; }
+.foot-note { margin: 22px 0 0; font-size: 12.5px; color: var(--dark-muted); }
 
 .faq { display: flex; flex-direction: column; }
 .faq-item { border-top: 1px solid var(--line); }
@@ -352,8 +272,9 @@ body {
 .faq-a { display: none; padding: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 720px; }
 .faq-item.open .faq-a { display: block; }
 
-.contact-box { background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.contact-pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; color: var(--ink); line-height: 1.6; }
+.contact-band-inner { padding-top: 48px; padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+.contact-box { background: var(--dark-surface); border: 1px solid var(--dark-line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.contact-pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; color: #E8ECF5; line-height: 1.6; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
   display: inline-flex;
@@ -369,8 +290,7 @@ body {
   background: var(--accent);
   color: #FFFFFF;
 }
-.copy-msg { font-size: 12.5px; color: var(--muted); align-self: center; }
-.foot-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+.copy-msg { font-size: 12.5px; color: var(--dark-muted); align-self: center; }
 </style>
 </head>
 <body>
@@ -389,8 +309,9 @@ body {
 </div>
 
 <div id="app" style="display:none;">
-  <div class="stage-wrap">
-    <div class="stage-inner">
+  <!-- BAND 0: DARK HERO -->
+  <div class="band band-dark">
+    <div class="inner stage-inner">
       <header class="topbar">
         <span class="brand"><span class="brand-dot"></span>AI LITERACY · 이선미 × 여도은</span>
         <span class="brand-pill">2027</span>
@@ -400,7 +321,7 @@ body {
         <div class="hero-left">
           <span class="hero-kicker">진행 과정 · PD × 앵커</span>
           <h1>불안의 시대, AI를 제대로 부리기 위한 문해력</h1>
-          <p class="hero-lead">진짜 정보를 가려내는 하네스 엔지니어링부터 소크라테스 문답, AI 비서 선택, 내 콘텐츠 제작과 모바일 실전 Q&amp;A까지. 툴 기능 암기를 덜어낸 다섯 단계입니다.</p>
+          <p class="hero-lead">진짜 정보를 가려내는 하네스 엔지니어링부터 소크라테스 문답, AI 비서 선택, 내 콘텐츠 제작과 모바일 실전 <span class="nowrap">Q&amp;A까지.</span> 툴 기능 암기를 덜어낸 다섯 단계입니다.</p>
           <div class="glass-pills">
             <span class="glass-pill">QUESTION</span>
             <span class="glass-pill">VERIFY</span>
@@ -426,269 +347,295 @@ body {
     </div>
   </div>
 
-  <div class="page">
-    <section class="stats-wrap">
-      <div class="stats">
-        <div class="stat accent"><span class="stat-v">35년</span><span class="stat-k">합산 방송 제작·진행 경력</span></div>
-        <div class="stat"><span class="stat-v">5단계</span><span class="stat-k">검증~실습 모듈형 구조</span></div>
-        <div class="stat"><span class="stat-v">3권</span><span class="stat-k">경제·라이프 저서·공저</span></div>
-        <div class="stat"><span class="stat-v">3트랙</span><span class="stat-k">토크 · 학생 · 기관 맞춤</span></div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head sec-head-split">
-        <div>
-          <span class="sec-num">01 / PROCESS</span>
-          <h2>다섯 단계의 진행 내용과 산출물</h2>
+  <!-- BAND 1: WHITE (Stats + 01 PROCESS) -->
+  <div class="band band-light">
+    <div class="inner">
+      <section class="stats-wrap">
+        <div class="stats">
+          <div class="stat accent"><span class="stat-v">35년</span><span class="stat-k">합산 방송 제작·진행 경력</span></div>
+          <div class="stat"><span class="stat-v">5단계</span><span class="stat-k">검증~실습 모듈형 구조</span></div>
+          <div class="stat"><span class="stat-v">3권</span><span class="stat-k">경제·라이프 저서·공저</span></div>
+          <div class="stat"><span class="stat-v">3트랙</span><span class="stat-k">토크 · 학생 · 기관 맞춤</span></div>
         </div>
-        <p>형식 탭을 고르면 해당 과정에 포함되는 단계만 선명하게 표시됩니다.</p>
-      </div>
+      </section>
 
-      <div class="tabs" role="tablist" aria-label="진행 형식">
-        <button class="tab active" type="button" data-track="all">전체 5단계</button>
-        <button class="tab" type="button" data-track="talk">소규모 토크·대담 (60분)</button>
-        <button class="tab" type="button" data-track="student">초5~중등 (4차시)</button>
-        <button class="tab" type="button" data-track="org">기업·기관 특강</button>
-      </div>
-      <div class="tab-note" id="trackNote">
-        <strong>전체 5단계</strong>정보 판별 → 나 파악 → 비서 선택 → 내 콘텐츠 제작 → 모바일 실습·Q&amp;A로 이어집니다.
-      </div>
+      <section class="sec">
+        <div class="sec-head sec-head-split">
+          <div>
+            <span class="sec-num">01 / PROCESS</span>
+            <h2>다섯 단계의 진행 내용과 산출물</h2>
+          </div>
+          <p>형식 탭을 고르면 해당 과정에 포함되는 단계만 선명하게 표시됩니다.</p>
+        </div>
 
-      <div class="proc-list">
-        <article class="proc open" data-tracks="all,talk,student,org">
-          <button class="proc-btn" type="button" aria-expanded="true">
-            <span class="proc-no">01</span>
-            <span class="proc-title-wrap">
-              <span class="proc-title">진짜 AI 정보를 획득하는 습관</span>
-              <span class="proc-sub">하네스 엔지니어링으로 가짜뉴스·과장 거르기</span>
-            </span>
-            <span class="proc-toggle">−</span>
-          </button>
-          <div class="proc-body">
-            <p class="proc-desc">AI가 그럴듯한 거짓을 지어내지 못하게 막는 검증 규칙·절차(하네스)를 직접 설계하고, 실제 AI 답변과 뉴스·보도자료 속 과장·누락·오류를 공식 원문과 숫자로 대조해 걸러 냅니다.</p>
-            <div class="out-box">
-              <span class="out-label">제공 산출물</span>
-              <ul class="out-list">
-                <li>나만의 팩트체크 하네스 규칙표</li>
-                <li>보도자료·AI 뉴스 과장 판독 예시집</li>
-              </ul>
+        <div class="tabs" role="tablist" aria-label="진행 형식">
+          <button class="tab active" type="button" data-track="all">전체 5단계</button>
+          <button class="tab" type="button" data-track="talk">소규모 토크·대담 (60분)</button>
+          <button class="tab" type="button" data-track="student">초5~중등 (4차시)</button>
+          <button class="tab" type="button" data-track="org">기업·기관 특강</button>
+        </div>
+        <div class="tab-note" id="trackNote">
+          <strong>전체 5단계</strong>정보 판별 → 나 파악 → 비서 선택 → 내 콘텐츠 제작 → 모바일 실습·<span class="nowrap">Q&amp;A</span>로 이어집니다.
+        </div>
+
+        <div class="proc-list">
+          <article class="proc open" data-tracks="all,talk,student,org">
+            <button class="proc-btn" type="button" aria-expanded="true">
+              <span class="proc-no">01</span>
+              <span class="proc-title-wrap">
+                <span class="proc-title">진짜 AI 정보를 획득하는 습관</span>
+                <span class="proc-sub">하네스 엔지니어링으로 가짜뉴스·과장 거르기</span>
+              </span>
+              <span class="proc-toggle">−</span>
+            </button>
+            <div class="proc-body">
+              <p class="proc-desc">AI가 그럴듯한 거짓을 지어내지 못하게 막는 검증 규칙·절차(하네스)를 직접 설계하고, 실제 AI 답변과 뉴스·보도자료 속 과장·누락·오류를 공식 원문과 숫자로 대조해 걸러 냅니다.</p>
+              <div class="out-box">
+                <span class="out-label">제공 산출물</span>
+                <ul class="out-list">
+                  <li>나만의 팩트체크 하네스 규칙표</li>
+                  <li>보도자료·AI 뉴스 과장 판독 예시집</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc" data-tracks="all,talk,student,org">
+            <button class="proc-btn" type="button" aria-expanded="false">
+              <span class="proc-no">02</span>
+              <span class="proc-title-wrap">
+                <span class="proc-title">지피지기면 백전불태 : 나를 알아야 AI를 잘 쓴다</span>
+                <span class="proc-sub">소크라테스 문답법으로 AI와 역할 나누기</span>
+              </span>
+              <span class="proc-toggle">+</span>
+            </button>
+            <div class="proc-body">
+              <p class="proc-desc">AI에게 바로 답을 요구하는 대신, 소크라테스 문답법으로 되물으며 내 생각·강점·빈틈을 먼저 꺼냅니다. 그렇게 파악한 나를 바탕으로 AI에게 넘길 일과 내가 직접 쥘 일을 분리합니다.</p>
+              <div class="out-box">
+                <span class="out-label">제공 산출물</span>
+                <ul class="out-list">
+                  <li>소크라테스 문답 질문 프롬프트</li>
+                  <li>AI 위임 vs 직접 판단 구분표</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc" data-tracks="all,talk,org">
+            <button class="proc-btn" type="button" aria-expanded="false">
+              <span class="proc-no">03</span>
+              <span class="proc-title-wrap">
+                <span class="proc-title">에이전트 춘추전국 시대, 나에게 맞는 비서는</span>
+                <span class="proc-sub">도구 비교 · 피클·뮤즈·닷츠 등 에이전트 실사용 분석</span>
+              </span>
+              <span class="proc-toggle">+</span>
+            </button>
+            <div class="proc-body">
+              <p class="proc-desc">피클·뮤즈·닷츠 같은 AI 에이전트마다 무엇에 강하고 어디서 막히는지, 광고 문구가 아닌 실제 작업 흐름·비용·보안 기준으로 비교합니다. 내 일과 생활 패턴에 맞는 조합을 추려 불필요한 구독을 덜어냅니다.</p>
+              <div class="out-box">
+                <span class="out-label">제공 산출물</span>
+                <ul class="out-list">
+                  <li>에이전트별 강점·한계 비교표 (피클·뮤즈·닷츠 등)</li>
+                  <li>유료 구독·비용 점검 체크리스트</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc" data-tracks="all,student">
+            <button class="proc-btn" type="button" aria-expanded="false">
+              <span class="proc-no">04</span>
+              <span class="proc-title-wrap">
+                <span class="proc-title">비서와 함께 내 콘텐츠 만들기</span>
+                <span class="proc-sub">실전 제작 · 동화 영상·미니 게임·글까지</span>
+              </span>
+              <span class="proc-toggle">+</span>
+            </button>
+            <div class="proc-body">
+              <p class="proc-desc">검증된 정보와 나에게 맞는 AI 비서를 붙여 실제 콘텐츠 1편을 완성합니다. ‘스노우볼’ 동화 영상 제작부터 아이용 미니 게임 제작까지, 직접 만들어 본 사례를 통해 기획을 결과물로 뽑아내는 워크플로우를 나눕니다.</p>
+              <div class="out-box">
+                <span class="out-label">제공 산출물</span>
+                <ul class="out-list">
+                  <li>내 콘텐츠 결과물 1편 (영상·게임·글)</li>
+                  <li>스토리보드·제작 워크플로우 1장</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="proc" data-tracks="all,talk,org">
+            <button class="proc-btn" type="button" aria-expanded="false">
+              <span class="proc-no">05</span>
+              <span class="proc-title-wrap">
+                <span class="proc-title">나의 니즈 찾기 &amp; 모바일 실전 <span class="nowrap">Q&amp;A</span></span>
+                <span class="proc-sub">스마트폰 하나면 참여 가능 · 라이브 대담·즉석 실습</span>
+              </span>
+              <span class="proc-toggle">+</span>
+            </button>
+            <div class="proc-body">
+              <p class="proc-desc">내가 진짜 해결하고 싶은 욕구·니즈를 찾고, 노트북 없이 스마트폰 하나만으로 현장에서 바로 실습해 봅니다. 참여자의 실제 고민은 대담과 <span class="nowrap">Q&amp;A</span>로 풀고 돌아가서 바로 꺼내 쓸 한 장으로 마칩니다.</p>
+              <div class="out-box">
+                <span class="out-label">제공 산출물</span>
+                <ul class="out-list">
+                  <li>모바일 실습 결과물 (바로 쓰는 1개)</li>
+                  <li>참여자 <span class="nowrap">Q&amp;A</span> 요약 · 내 기준 1장</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BAND 2: DARK (02 PATHWAYS) -->
+  <div class="band band-dark">
+    <div class="inner">
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-num">02 / PATHWAYS</span>
+          <h2>상황에 따라 진행 순서가 달라집니다</h2>
+        </div>
+        <div class="cols-3">
+          <div class="col-item">
+            <span class="col-tag">가장 많은 경우 · 60분</span>
+            <h3>툴은 써 봤는데 결과물이 얕다면</h3>
+            <p>01 가짜뉴스 거르기 → 02 지피지기 → 03 나에게 맞는 비서 → 05 모바일 실전 <span class="nowrap">Q&amp;A</span>로 압축합니다.</p>
+          </div>
+          <div class="col-item">
+            <span class="col-tag">학생 실습형 · 4차시</span>
+            <h3>초5~중등 첫 AI 문해력 수업이라면</h3>
+            <p>01 하네스 팩트체크 → 02 소크라테스 문답 → 04 내 콘텐츠 결과물 1편으로 완성합니다.</p>
+          </div>
+          <div class="col-item">
+            <span class="col-tag">기관·기업 맞춤형</span>
+            <h3>실무 기준과 보안 감각이 필요하다면</h3>
+            <p>01 하네스 검증 → 03 에이전트 선택·비용 점검 → 05 모바일 실전 <span class="nowrap">Q&amp;A</span>로 구성합니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BAND 3: WHITE (03 PRINCIPLES) -->
+  <div class="band band-light">
+    <div class="inner">
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-num">03 / PRINCIPLES</span>
+          <h2>진행하는 세 가지 원칙</h2>
+        </div>
+        <div class="cols-3">
+          <div class="col-item">
+            <span class="col-tag">원칙 01</span>
+            <h3>진단이 먼저입니다</h3>
+            <p>무엇이 막히는지 모른 채 기능만 쌓으면 시간과 비용만 커집니다. 현재 습관을 먼저 확인합니다.</p>
+          </div>
+          <div class="col-item">
+            <span class="col-tag">원칙 02</span>
+            <h3>툴 기능 암기는 뺍니다</h3>
+            <p>서비스 인터페이스는 몇 달마다 바뀌지만, 질문하고 근거를 확인하는 문해력은 남습니다.</p>
+          </div>
+          <div class="col-item">
+            <span class="col-tag">원칙 03</span>
+            <h3>결과물로 확인합니다</h3>
+            <p>막연한 감상 대신 체크리스트, 기획 메모, 짧은 영상처럼 손에 남는 산출물로 끝냅니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BAND 4: DARK (04 SPEAKERS) -->
+  <div class="band band-dark">
+    <div class="inner">
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-num">04 / SPEAKERS</span>
+          <h2>함께 만드는 두 사람</h2>
+        </div>
+        <div class="speakers">
+          <div class="spk">
+            <div class="spk-head">
+              <img src="profile.jpg" alt="이선미">
+              <div class="spk-id">
+                <strong>이선미</strong>
+                <span class="role">시사교양 PD · 매일경제TV 차장대우</span>
+                <span class="part">커리큘럼 설계 · AI 검증 · 워크숍</span>
+              </div>
+            </div>
+            <div class="cv-table">
+              <div class="cv-row"><span>현직</span><span>매일경제TV 〈경제토크쇼 픽〉 제작</span></div>
+              <div class="cv-row"><span>JTBC</span><span>〈정관용라이브〉 · 〈밤샘토론〉 · 〈정치부회의〉 (9년)</span></div>
+              <div class="cv-row"><span>방송</span><span>채널A 〈뉴스탑텐〉 · tvN 〈백지연의 피플인사이드〉 · 팍스경제TV 공채</span></div>
+              <div class="cv-row"><span>학력</span><span>서울여대 국어국문학과 · 홍익대 국제디자인전문대학원</span></div>
+              <div class="cv-row"><span>저서</span><span>《경제토크쇼 픽》(공저, 매일경제신문사, 2025)</span></div>
+              <div class="cv-row"><span>AI</span><span>지피터스 AI 스터디 수료 · 팩트체크 워크숍 프로토타입 개발</span></div>
             </div>
           </div>
-        </article>
 
-        <article class="proc" data-tracks="all,talk,student,org">
-          <button class="proc-btn" type="button" aria-expanded="false">
-            <span class="proc-no">02</span>
-            <span class="proc-title-wrap">
-              <span class="proc-title">지피지기면 백전불태 : 나를 알아야 AI를 잘 쓴다</span>
-              <span class="proc-sub">소크라테스 문답법으로 AI와 역할 나누기</span>
-            </span>
-            <span class="proc-toggle">+</span>
-          </button>
-          <div class="proc-body">
-            <p class="proc-desc">AI에게 바로 답을 요구하는 대신, 소크라테스 문답법으로 되물으며 내 생각·강점·빈틈을 먼저 꺼냅니다. 그렇게 파악한 나를 바탕으로 AI에게 넘길 일과 내가 직접 쥘 일을 분리합니다.</p>
-            <div class="out-box">
-              <span class="out-label">제공 산출물</span>
-              <ul class="out-list">
-                <li>소크라테스 문답 질문 프롬프트</li>
-                <li>AI 위임 vs 직접 판단 구분표</li>
-              </ul>
+          <div class="spk">
+            <div class="spk-head">
+              <img src="yeodoeun.jpg" alt="여도은">
+              <div class="spk-id">
+                <strong>여도은</strong>
+                <span class="role">경제 전문 앵커 · 삼프로TV</span>
+                <span class="part">토크 대담 진행 · 청중 질의 · 행사 운영</span>
+              </div>
+            </div>
+            <div class="cv-table">
+              <div class="cv-row"><span>현직</span><span>삼프로TV 〈월스트리트 모닝 브리핑·아침앤투자·주말인터뷰〉</span></div>
+              <div class="cv-row"><span>디지털</span><span>현대자동차그룹 〈현대진행형〉 진행</span></div>
+              <div class="cv-row"><span>방송</span><span>매일경제TV 〈오늘장 탑5〉 · MTN · 이데일리TV · SBS CNBC · 팍스TV</span></div>
+              <div class="cv-row"><span>학력</span><span>서울여대 언론영상학 학사</span></div>
+              <div class="cv-row"><span>저서</span><span>《N잡러의 돈은 잠들지 않는다》(2021) · 《스타일링 마이 라이프》(2014)</span></div>
+              <div class="cv-row"><span>행사</span><span>(주)디에스덕성 행사 기획·운영 · 금융 세미나/포럼 MC</span></div>
             </div>
           </div>
-        </article>
+        </div>
+        <p class="foot-note">※ 공동 기획 초안입니다. 외부 공개 전 두 분의 문구·사진·연락처 사용 범위를 최종 확인해 주세요.</p>
+      </section>
+    </div>
+  </div>
 
-        <article class="proc" data-tracks="all,talk,org">
-          <button class="proc-btn" type="button" aria-expanded="false">
-            <span class="proc-no">03</span>
-            <span class="proc-title-wrap">
-              <span class="proc-title">에이전트 춘추전국 시대, 나에게 맞는 비서는</span>
-              <span class="proc-sub">도구 비교 · 피클·뮤즈·닷츠 등 에이전트 실사용 분석</span>
-            </span>
-            <span class="proc-toggle">+</span>
-          </button>
-          <div class="proc-body">
-            <p class="proc-desc">피클·뮤즈·닷츠 같은 AI 에이전트마다 무엇에 강하고 어디서 막히는지, 광고 문구가 아닌 실제 작업 흐름·비용·보안 기준으로 비교합니다. 내 일과 생활 패턴에 맞는 조합을 추려 불필요한 구독을 덜어냅니다.</p>
-            <div class="out-box">
-              <span class="out-label">제공 산출물</span>
-              <ul class="out-list">
-                <li>에이전트별 강점·한계 비교표 (피클·뮤즈·닷츠 등)</li>
-                <li>유료 구독·비용 점검 체크리스트</li>
-              </ul>
-            </div>
+  <!-- BAND 5: WHITE (05 FAQ) -->
+  <div class="band band-light">
+    <div class="inner">
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-num">05 / FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>왜 PD와 경제 앵커 두 사람이 함께하나요?</span>
+              <span class="faq-sign">+</span>
+            </button>
+            <div class="faq-a">기획·팩트체크·AI 실습 설계에 강한 시사교양 PD와 질문·진행·시장 감각에 강한 경제 앵커가 만나면, 일방적 강의보다 훨씬 생생하고 균형 잡힌 대담이 됩니다.</div>
           </div>
-        </article>
-
-        <article class="proc" data-tracks="all,student">
-          <button class="proc-btn" type="button" aria-expanded="false">
-            <span class="proc-no">04</span>
-            <span class="proc-title-wrap">
-              <span class="proc-title">비서와 함께 내 콘텐츠 만들기</span>
-              <span class="proc-sub">실전 제작 · 동화 영상·미니 게임·글까지</span>
-            </span>
-            <span class="proc-toggle">+</span>
-          </button>
-          <div class="proc-body">
-            <p class="proc-desc">검증된 정보와 나에게 맞는 AI 비서를 붙여 실제 콘텐츠 1편을 완성합니다. ‘스노우볼’ 동화 영상 제작부터 아이용 미니 게임 제작까지, 직접 만들어 본 사례를 통해 기획을 결과물로 뽑아내는 워크플로우를 나눕니다.</p>
-            <div class="out-box">
-              <span class="out-label">제공 산출물</span>
-              <ul class="out-list">
-                <li>내 콘텐츠 결과물 1편 (영상·게임·글)</li>
-                <li>스토리보드·제작 워크플로우 1장</li>
-              </ul>
-            </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>토크만 따로, 또는 실습만 따로도 가능한가요?</span>
+              <span class="faq-sign">+</span>
+            </button>
+            <div class="faq-a">가능합니다. 30명 내외 소규모 대담(60분), 기관 특강, 초5~중등 4차시 실습형 워크숍 등 목적에 맞춰 단계를 고를 수 있습니다.</div>
           </div>
-        </article>
-
-        <article class="proc" data-tracks="all,talk,org">
-          <button class="proc-btn" type="button" aria-expanded="false">
-            <span class="proc-no">05</span>
-            <span class="proc-title-wrap">
-              <span class="proc-title">나의 니즈 찾기 &amp; 모바일 실전 Q&amp;A</span>
-              <span class="proc-sub">스마트폰 하나면 참여 가능 · 라이브 대담·즉석 실습</span>
-            </span>
-            <span class="proc-toggle">+</span>
-          </button>
-          <div class="proc-body">
-            <p class="proc-desc">내가 진짜 해결하고 싶은 욕구·니즈를 찾고, 노트북 없이 스마트폰 하나만으로 현장에서 바로 실습해 봅니다. 참여자의 실제 고민은 대담과 Q&amp;A로 풀고 돌아가서 바로 꺼내 쓸 한 장으로 마칩니다.</p>
-            <div class="out-box">
-              <span class="out-label">제공 산출물</span>
-              <ul class="out-list">
-                <li>모바일 실습 결과물 (바로 쓰는 1개)</li>
-                <li>참여자 Q&amp;A 요약 · 내 기준 1장</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <span class="sec-num">02 / PATHWAYS</span>
-        <h2>상황에 따라 진행 순서가 달라집니다</h2>
-      </div>
-      <div class="cols-3">
-        <div class="col-item">
-          <span class="col-tag">가장 많은 경우 · 60분</span>
-          <h3>툴은 써 봤는데 결과물이 얕다면</h3>
-          <p>01 가짜뉴스 거르기 → 02 지피지기 → 03 나에게 맞는 비서 → 05 모바일 실전 Q&amp;A로 압축합니다.</p>
-        </div>
-        <div class="col-item">
-          <span class="col-tag">학생 실습형 · 4차시</span>
-          <h3>초5~중등 첫 AI 문해력 수업이라면</h3>
-          <p>01 하네스 팩트체크 → 02 소크라테스 문답 → 04 내 콘텐츠 결과물 1편으로 완성합니다.</p>
-        </div>
-        <div class="col-item">
-          <span class="col-tag">기관·기업 맞춤형</span>
-          <h3>실무 기준과 보안 감각이 필요하다면</h3>
-          <p>01 하네스 검증 → 03 에이전트 선택·비용 점검 → 05 모바일 실전 Q&amp;A로 구성합니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <span class="sec-num">03 / PRINCIPLES</span>
-        <h2>진행하는 세 가지 원칙</h2>
-      </div>
-      <div class="cols-3">
-        <div class="col-item">
-          <span class="col-tag">원칙 01</span>
-          <h3>진단이 먼저입니다</h3>
-          <p>무엇이 막히는지 모른 채 기능만 쌓으면 시간과 비용만 커집니다. 현재 습관을 먼저 확인합니다.</p>
-        </div>
-        <div class="col-item">
-          <span class="col-tag">원칙 02</span>
-          <h3>툴 기능 암기는 뺍니다</h3>
-          <p>서비스 인터페이스는 몇 달마다 바뀌지만, 질문하고 근거를 확인하는 문해력은 남습니다.</p>
-        </div>
-        <div class="col-item">
-          <span class="col-tag">원칙 03</span>
-          <h3>결과물로 확인합니다</h3>
-          <p>막연한 감상 대신 체크리스트, 기획 메모, 짧은 영상처럼 손에 남는 산출물로 끝냅니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <span class="sec-num">04 / SPEAKERS</span>
-        <h2>함께 만드는 두 사람</h2>
-      </div>
-      <div class="speakers">
-        <div class="spk">
-          <div class="spk-head">
-            <img src="profile.jpg" alt="이선미">
-            <div class="spk-id">
-              <strong>이선미</strong>
-              <span class="role">시사교양 PD · 매일경제TV 차장대우</span>
-              <span class="part">커리큘럼 설계 · AI 검증 · 워크숍</span>
-            </div>
-          </div>
-          <div class="cv-table">
-            <div class="cv-row"><span>현직</span><span>매일경제TV 〈경제토크쇼 픽〉 제작</span></div>
-            <div class="cv-row"><span>JTBC</span><span>〈정관용라이브〉 · 〈밤샘토론〉 · 〈정치부회의〉 (9년)</span></div>
-            <div class="cv-row"><span>방송</span><span>채널A 〈뉴스탑텐〉 · tvN 〈백지연의 피플인사이드〉 · 팍스경제TV 공채</span></div>
-            <div class="cv-row"><span>학력</span><span>서울여대 국어국문학과 · 홍익대 국제디자인전문대학원</span></div>
-            <div class="cv-row"><span>저서</span><span>《경제토크쇼 픽》(공저, 매일경제신문사, 2025)</span></div>
-            <div class="cv-row"><span>AI</span><span>지피터스 AI 스터디 수료 · 팩트체크 워크숍 프로토타입 개발</span></div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>영상 제작은 왜 하위 실습으로 두나요?</span>
+              <span class="faq-sign">+</span>
+            </button>
+            <div class="faq-a">툴 사용법만 배우면 금방 낡습니다. 문해력과 기획을 큰 틀로 두고, 짧은 영상은 내 생각을 검증해 표현해 보는 도구로 씁니다. 필요하신 분들을 위한 영상 제작 툴 심화 과정도 따로 마련되어 있습니다.</div>
           </div>
         </div>
+      </section>
+    </div>
+  </div>
 
-        <div class="spk">
-          <div class="spk-head">
-            <img src="yeodoeun.jpg" alt="여도은">
-            <div class="spk-id">
-              <strong>여도은</strong>
-              <span class="role">경제 전문 앵커 · 삼프로TV</span>
-              <span class="part">토크 대담 진행 · 청중 질의 · 행사 운영</span>
-            </div>
-          </div>
-          <div class="cv-table">
-            <div class="cv-row"><span>현직</span><span>삼프로TV 〈월스트리트 모닝 브리핑·아침앤투자·주말인터뷰〉</span></div>
-            <div class="cv-row"><span>디지털</span><span>현대자동차그룹 〈현대진행형〉 진행</span></div>
-            <div class="cv-row"><span>방송</span><span>매일경제TV 〈오늘장 탑5〉 · MTN · 이데일리TV · SBS CNBC · 팍스TV</span></div>
-            <div class="cv-row"><span>학력</span><span>서울여대 언론영상학 학사</span></div>
-            <div class="cv-row"><span>저서</span><span>《N잡러의 돈은 잠들지 않는다》(2021) · 《스타일링 마이 라이프》(2014)</span></div>
-            <div class="cv-row"><span>행사</span><span>(주)디에스덕성 행사 기획·운영 · 금융 세미나/포럼 MC</span></div>
-          </div>
-        </div>
-      </div>
-      <p class="foot-note">※ 공동 기획 초안입니다. 외부 공개 전 두 분의 문구·사진·연락처 사용 범위를 최종 확인해 주세요.</p>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <span class="sec-num">05 / FAQ</span>
-        <h2>자주 묻는 질문</h2>
-      </div>
-      <div class="faq">
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            <span>왜 PD와 경제 앵커 두 사람이 함께하나요?</span>
-            <span class="faq-sign">+</span>
-          </button>
-          <div class="faq-a">기획·팩트체크·AI 실습 설계에 강한 시사교양 PD와 질문·진행·시장 감각에 강한 경제 앵커가 만나면, 일방적 강의보다 훨씬 생생하고 균형 잡힌 대담이 됩니다.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            <span>토크만 따로, 또는 실습만 따로도 가능한가요?</span>
-            <span class="faq-sign">+</span>
-          </button>
-          <div class="faq-a">가능합니다. 30명 내외 소규모 대담(60분), 기관 특강, 초5~중등 4차시 실습형 워크숍 등 목적에 맞춰 단계를 고를 수 있습니다.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            <span>영상 제작은 왜 하위 실습으로 두나요?</span>
-            <span class="faq-sign">+</span>
-          </button>
-          <div class="faq-a">툴 사용법만 배우면 금방 낡습니다. 문해력과 기획을 큰 틀로 두고, 짧은 영상은 내 생각을 검증해 표현해 보는 도구로 씁니다. 필요하신 분들을 위한 영상 제작 툴 심화 과정도 따로 마련되어 있습니다.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" style="border-bottom: 0; padding-bottom: 12px;">
+  <!-- BAND 6: DARK (06 CONTACT) -->
+  <div class="band band-dark">
+    <div class="inner contact-band-inner">
       <div class="sec-head">
         <span class="sec-num">06 / CONTACT</span>
         <h2>강의·토크 문의 양식</h2>
@@ -705,7 +652,7 @@ body {
           <span class="copy-msg" id="copyMsg">※ 공개 전 CONTACT_EMAIL_HERE 주소를 연결해 주세요.</span>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 </div>
 
